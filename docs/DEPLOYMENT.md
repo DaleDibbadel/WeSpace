@@ -5,7 +5,7 @@
 - Trigger: `huoc-deploy@staging.timer` (every 2 min, 90 s after boot) → `huoc-deploy@staging.service` → `/mnt/Deadpool-1/huoc-deploy/bin/huoc-deploy.sh /mnt/Deadpool-1/huoc-deploy/staging.env`, as user `casaos`, group `docker`. Install/enable with `sudo bash /mnt/Deadpool-1/huoc-deploy/systemd/install-staging-timer.sh` (root; does not enable prod).
 - State: `/mnt/Deadpool-1/huoc-deploy/staging/{deploy.log,deployed.sha,builds/<sha>}`; images `huoc-staging:<sha>`, `:current`, `:previous`; container labels `huoc.sha`, `huoc.deployed`.
 - Manual run (same code path as the timer): `bash /mnt/Deadpool-1/huoc-deploy/bin/huoc-deploy.sh /mnt/Deadpool-1/huoc-deploy/staging.env`.
-- Rollback: `bash /mnt/Deadpool-1/huoc-deploy/bin/huoc-rollback.sh /mnt/Deadpool-1/huoc-deploy/staging.env` (swaps `:previous` back and pins `deployed.sha` so the timer does not immediately redeploy; push a fix or move `staging` to the good commit to move forward again).
+- Rollback: `bash /mnt/Deadpool-1/huoc-deploy/bin/huoc-rollback.sh /mnt/Deadpool-1/huoc-deploy/staging.env` (swaps `:previous` back and records the bad commit in `failed.sha`, so the timer holds it until a new commit reaches the branch; push a fix or a revert to move forward, or delete `failed.sha` to release the held commit).
 
 ## Gates and failure behaviour
 | Situation | Behaviour |
