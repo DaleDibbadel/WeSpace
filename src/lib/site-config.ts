@@ -13,6 +13,8 @@ export const siteConfig = {
     dashboard: "https://dashy.homeguardofbill-huoc.com/boards/Huoc",
     nextcloudDocs:
       "https://next.homeguardofbill-huoc.com/index.php/s/eaLKozLDQoYiQHX",
-    stripePayment: "https://buy.stripe.com/eVq28r6Lx78HdRJ1lP6g801",
+    stripePayment: "https://billing.homeguardofbill-huoc.com/b/eVq28r6Lx78HdRJ1lP6g801",
+    stripeMonthly: "https://billing.homeguardofbill-huoc.com/b/28EdR9edZ2SrcNF9Sl6g805",
+    stripeBilling: "https://billing.homeguardofbill-huoc.com/p/login/28E7sL5Ht64DaFx8Oh6g800",
   },
 } as const

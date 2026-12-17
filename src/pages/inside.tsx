@@ -130,7 +130,7 @@ export function InsidePage() {
               Secure Payment
             </h3>
             <p className="mt-3 text-muted-foreground">
-              Pay your invoice securely through our payment portal.
+              Pay HUOC through our payment portal.
             </p>
             <Button
               size="lg"
@@ -139,11 +139,52 @@ export function InsidePage() {
                 window.location.href = siteConfig.links.stripePayment
               }}
             >
-              Go to Payment Portal
+              Payment Portal
               <span className="transition-transform duration-300 group-hover:translate-x-1">
                 →
               </span>
             </Button>
+          </div>
+        </div>
+      </section>
+      {/* Monthly Services */}
+      <section id="monthly" className="px-4 py-20 sm:px-6 sm:py-28">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 space-y-3 sm:mb-14">
+            <p className="animate-fade-in-up font-mono text-xs uppercase tracking-[0.25em] text-primary sm:tracking-[0.35em]">
+              Subscriptions
+            </p>
+            <h2 className="animate-fade-in-up stagger-1 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+              Monthly Services
+            </h2>
+          </div>
+
+          <div className="animate-scale-in stagger-2 glass mx-auto max-w-lg rounded-xl border border-border/60 bg-card/40 p-8 text-center transition-all duration-400 hover:border-primary/40 hover:shadow-[0_0_40px_-8px_var(--glow-color-strong)] sm:p-10">
+            <CreditCard className="mx-auto mb-5 h-10 w-10 text-primary/70" />
+            <p className="text-muted-foreground">
+              Endpoint monitoring and remote access subscriptions.
+            </p>
+            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+              <Button
+                size="lg"
+                className="font-mono text-sm"
+                onClick={() => {
+                  window.location.href = siteConfig.links.stripeMonthly
+                }}
+              >
+                Monthly Services
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="font-mono text-sm"
+                onClick={() => {
+                  window.location.href = siteConfig.links.stripeBilling
+                }}
+              >
+                Manage Billing
+              </Button>
+            </div>
           </div>
         </div>
       </section>
