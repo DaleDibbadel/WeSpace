@@ -1,6 +1,13 @@
 import { siteConfig } from "@/lib/site-config"
 import { Button } from "@/components/ui/button"
-import { ExternalLink, CreditCard, FileText, Users } from "lucide-react"
+import {
+  Activity,
+  CreditCard,
+  ExternalLink,
+  FileText,
+  MonitorSmartphone,
+  Users,
+} from "lucide-react"
 
 export function InsidePage() {
   return (
@@ -147,44 +154,99 @@ export function InsidePage() {
           </div>
         </div>
       </section>
-      {/* Monthly Services */}
-      <section id="monthly" className="px-4 py-20 sm:px-6 sm:py-28">
+      {/* Managed Endpoint Services */}
+      <section id="endpoint" className="px-4 py-20 sm:px-6 sm:py-28">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 space-y-3 sm:mb-14">
             <p className="animate-fade-in-up font-mono text-xs uppercase tracking-[0.25em] text-primary sm:tracking-[0.35em]">
               Subscriptions
             </p>
             <h2 className="animate-fade-in-up stagger-1 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              Monthly Services
+              Managed Endpoint Services
+            </h2>
+          </div>
+
+          <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+            <div className="animate-scale-in stagger-2 glass flex flex-col rounded-xl border border-border/60 bg-card/40 p-8 text-center transition-all duration-400 hover:border-primary/40 hover:shadow-[0_0_40px_-8px_var(--glow-color-strong)] sm:p-10">
+              <Activity className="mx-auto mb-5 h-10 w-10 text-primary/70" />
+              <h3 className="text-xl font-bold tracking-tight sm:text-2xl">
+                Managed Endpoint Monitoring
+              </h3>
+              <p className="mt-2 font-mono text-sm text-primary">
+                $2 per device per month
+              </p>
+              <p className="mt-4 mb-6 text-muted-foreground">
+                Automated monitoring of supported device health, availability,
+                performance and applicable security events, with notifications.
+                Troubleshooting and repair are billed separately.
+              </p>
+              <Button
+                size="lg"
+                className="group mt-auto gap-2 pt-0 font-mono text-sm"
+                onClick={() => {
+                  window.location.href = siteConfig.links.stripeMonitoring
+                }}
+              >
+                Managed Endpoint Monitoring
+                <span className="transition-transform duration-300 group-hover:translate-x-1">
+                  →
+                </span>
+              </Button>
+            </div>
+
+            <div className="animate-scale-in stagger-3 glass flex flex-col rounded-xl border border-border/60 bg-card/40 p-8 text-center transition-all duration-400 hover:border-primary/40 hover:shadow-[0_0_40px_-8px_var(--glow-color-strong)] sm:p-10">
+              <MonitorSmartphone className="mx-auto mb-5 h-10 w-10 text-primary/70" />
+              <h3 className="text-xl font-bold tracking-tight sm:text-2xl">
+                Endpoint Monitoring &amp; Remote Access
+              </h3>
+              <p className="mt-2 font-mono text-sm text-primary">
+                $5 per device per month
+              </p>
+              <p className="mt-4 mb-6 text-muted-foreground">
+                Monitoring plus authorized remote-access capability. Technician
+                labor is billed separately; this is not unlimited IT support.
+              </p>
+              <Button
+                size="lg"
+                className="group mt-auto gap-2 pt-0 font-mono text-sm"
+                onClick={() => {
+                  window.location.href = siteConfig.links.stripeRemoteAccess
+                }}
+              >
+                Endpoint Monitoring &amp; Remote Access
+                <span className="transition-transform duration-300 group-hover:translate-x-1">
+                  →
+                </span>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Customer Billing */}
+      <section id="billing" className="px-4 py-20 sm:px-6 sm:py-28">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 space-y-3 sm:mb-14">
+            <p className="animate-fade-in-up font-mono text-xs uppercase tracking-[0.25em] text-primary sm:tracking-[0.35em]">
+              Account
+            </p>
+            <h2 className="animate-fade-in-up stagger-1 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+              Customer Billing
             </h2>
           </div>
 
           <div className="animate-scale-in stagger-2 glass mx-auto max-w-lg rounded-xl border border-border/60 bg-card/40 p-8 text-center transition-all duration-400 hover:border-primary/40 hover:shadow-[0_0_40px_-8px_var(--glow-color-strong)] sm:p-10">
             <CreditCard className="mx-auto mb-5 h-10 w-10 text-primary/70" />
-            <p className="text-muted-foreground">
-              Endpoint monitoring and remote access subscriptions.
-            </p>
-            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-              <Button
-                size="lg"
-                className="font-mono text-sm"
-                onClick={() => {
-                  window.location.href = siteConfig.links.stripeMonthly
-                }}
-              >
-                Monthly Services
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="font-mono text-sm"
-                onClick={() => {
-                  window.location.href = siteConfig.links.stripeBilling
-                }}
-              >
-                Manage Billing
-              </Button>
-            </div>
+            <Button
+              size="lg"
+              variant="outline"
+              className="font-mono text-sm"
+              onClick={() => {
+                window.location.href = siteConfig.links.stripeBilling
+              }}
+            >
+              Manage Billing
+            </Button>
           </div>
         </div>
       </section>

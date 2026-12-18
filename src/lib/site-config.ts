@@ -14,7 +14,8 @@ export const siteConfig = {
     nextcloudDocs:
       "https://next.homeguardofbill-huoc.com/index.php/s/eaLKozLDQoYiQHX",
     stripePayment: "https://billing.homeguardofbill-huoc.com/b/eVq28r6Lx78HdRJ1lP6g801",
-    stripeMonthly: "https://billing.homeguardofbill-huoc.com/b/28EdR9edZ2SrcNF9Sl6g805",
+    stripeMonitoring: "https://billing.homeguardofbill-huoc.com/b/bJe4gz4Dp1On5ld1lP6g803",
+    stripeRemoteAccess: "https://billing.homeguardofbill-huoc.com/b/6oUfZhc5R50zeVN9Sl6g804",
     stripeBilling: "https://billing.homeguardofbill-huoc.com/p/login/28E7sL5Ht64DaFx8Oh6g800",
   },
 } as const
