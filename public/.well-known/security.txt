@@ -1,0 +1,8 @@
+# HUOC: security, copyright and abuse reports.
+# HUOC reads reports as time allows. It does not promise a reply time or a reward,
+# and this file gives no permission to test or access any system.
+Contact: mailto:usreport@homeguardofbill-huoc.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://helpdesk.homeguardofbill-huoc.com/.well-known/security.txt
+Policy: https://helpdesk.homeguardofbill-huoc.com/legal-notice/#copyright-security-and-abuse-reports

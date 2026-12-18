@@ -46,9 +46,13 @@ const serviceLinks = [
 // Static legal documents served from /public (plain links: they are outside the SPA router).
 const legalLinks = [
   { label: "Privacy Policy", href: "/privacy/" },
-  { label: "Legal Notice", href: "/legal-notice/" },
   { label: "Terms of Service", href: "/terms/" },
-  { label: "Third-party notices", href: "/THIRD-PARTY-NOTICES.txt" },
+  { label: "Legal Notice", href: "/legal-notice/" },
+  { label: "Cookies", href: "/cookies/" },
+  { label: "Paid Services", href: "/paid-services-terms/" },
+  { label: "Refunds", href: "/refund/" },
+  { label: "Third-party notices", href: "/third-party-notices/" },
+  { label: "All legal documents", href: "/legal/" },
 ]
 
 export function Footer() {
