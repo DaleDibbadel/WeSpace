@@ -24,3 +24,15 @@ All tests ran against the isolated staging instance (`huoc-staging`, port 8091, 
 Improvements made from the evidence: the CI gate now reports in-progress runs as "waiting" and only failures as "refusing"; images now carry `huoc.sha`/`huoc.built` labels (rollback log said "sha unknown"), and a tip that fails build or health is remembered in `failed.sha` so the timer does not rebuild it every two minutes (E2/F2 showed a 36 s rebuild per tick).
 
 Not part of staging: production cutover (requires owner approval), NPM re-pointing, `main` merge.
+
+
+## Test G — staging rollback rehearsal (2026-12-18, Web audit R003)
+Instance: staging only (LAN, port 8091). Production was not touched.
+| Step | Result |
+|---|---|
+| Rollback `huoc-rollback.sh staging.env` from `3bd1f2ed` | 2.4 s; served `DEPLOYED_SHA.txt` = `4259f978` (the previous build) |
+| State after | `deployed.sha` = `4259f978`, `failed.sha` = `3bd1f2ed` |
+| Timer behaviour, two ticks (about 4 minutes) | log: "tip 3bd1f2ed already failed build/health; waiting for a new commit on dev"; nothing redeployed |
+| Lock | lock held 15 s in another process; rollback waited 14 s, then exited 0 with "already on the previous version" |
+| Restore | `rm failed.sha`; next tick rebuilt and redeployed `3bd1f2ed`; `:previous` = `4259f978` again |
+Evidence: Web audit R003 package, `evidence/r3/hosting/t11-staging-rollback-rehearsal.txt`.

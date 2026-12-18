@@ -37,7 +37,7 @@ const serviceLinks = [
   },
   {
     label: "Dashboard",
-    handle: "System Status",
+    handle: "HUOC board",
     href: siteConfig.links.dashboard,
     icon: LayoutDashboard,
   },
@@ -48,6 +48,7 @@ const legalLinks = [
   { label: "Privacy Policy", href: "/privacy/" },
   { label: "Legal Notice", href: "/legal-notice/" },
   { label: "Terms of Service", href: "/terms/" },
+  { label: "Third-party notices", href: "/THIRD-PARTY-NOTICES.txt" },
 ]
 
 export function Footer() {
@@ -71,8 +72,8 @@ export function Footer() {
                 </h2>
               </div>
               <p className="max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
-                From remote access to server management — HUOC specializes in what
-                you don&apos;t have to. Reach out anytime.
+                From remote access to server management, HUOC specialises in what
+                you would rather not do. Book a session or e-mail us.
               </p>
               <div className="pt-2">
                 <a
@@ -82,10 +83,17 @@ export function Footer() {
                   className="group relative inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-xl border border-primary bg-primary/10 px-8 py-4 font-mono text-sm text-primary transition-all duration-500 hover:text-primary-foreground active:scale-[0.98] sm:w-auto"
                 >
                   <span className="relative z-10">book a session</span>
-                  <span className="relative z-10 transition-transform duration-300 group-hover:translate-x-1">
+                  <span
+                    aria-hidden="true"
+                    className="relative z-10 transition-transform duration-300 group-hover:translate-x-1"
+                  >
                     →
                   </span>
-                  <span className="absolute inset-0 -translate-x-full bg-primary transition-transform duration-500 group-hover:translate-x-0" />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 -translate-x-full bg-primary transition-transform duration-500 group-hover:translate-x-0"
+                  />
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </div>
             </div>
@@ -106,15 +114,16 @@ export function Footer() {
                     style={{ animationDelay: `${index * 100 + 400}ms` }}
                   >
                     <div className="flex items-center gap-3 lg:flex-row-reverse">
-                      <link.icon className="h-5 w-5 text-muted-foreground transition-all duration-300 group-hover:scale-110 group-hover:text-primary" />
+                      <link.icon aria-hidden="true" className="h-5 w-5 text-muted-foreground transition-all duration-300 group-hover:scale-110 group-hover:text-primary" />
                       <span className="font-mono text-sm font-medium transition-colors group-hover:text-gradient">
                         {link.label}
                       </span>
-                      <ExternalLink className="h-3 w-3 text-muted-foreground/50 opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
+                      <ExternalLink aria-hidden="true" className="h-3 w-3 text-muted-foreground/50 opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
                     </div>
                     <span className="truncate font-mono text-xs text-muted-foreground">
                       {link.handle}
                     </span>
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 ))}
               </div>
@@ -122,19 +131,42 @@ export function Footer() {
           </div>
         )}
 
+        <p
+          className={`font-mono text-xs leading-relaxed text-muted-foreground ${
+            showContact ? "mt-12" : ""
+          }`}
+        >
+          Contact:{" "}
+          <a
+            href={`mailto:${siteConfig.contactEmail}`}
+            className="text-primary underline underline-offset-4"
+          >
+            {siteConfig.contactEmail}
+          </a>
+          . Chat is provided by {siteConfig.chat.provider} and only starts when
+          you press &ldquo;Chat with us&rdquo;. Starting it sets one cookie so a
+          conversation can continue.
+        </p>
+
         {/* Bottom bar */}
         <div
           className={`animate-fade-in stagger-4 flex flex-col items-center justify-between gap-6 sm:flex-row ${
-            showContact ? "mt-16 border-t border-border/30 pt-8 sm:mt-20 sm:pt-10" : ""
+            showContact
+              ? "mt-8 border-t border-border/30 pt-8 sm:pt-10"
+              : "mt-8"
           }`}
         >
           <div className="flex items-center gap-2.5 font-mono text-xs text-muted-foreground">
-            <span className="relative flex h-2 w-2">
+            <span aria-hidden="true" className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
             </span>
             <span>Powered with</span>
-            <Heart className="h-3.5 w-3.5 animate-pulse text-destructive" />
+            <Heart
+              aria-label="love"
+              role="img"
+              className="h-3.5 w-3.5 animate-pulse text-destructive"
+            />
             <span>by HUOC</span>
           </div>
           <nav

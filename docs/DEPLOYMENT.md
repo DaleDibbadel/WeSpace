@@ -12,6 +12,7 @@
 |---|---|
 | CI not finished for the tip | log "no CI check-runs yet", exit 0, retry next tick |
 | CI failed | log "refusing to deploy", running container untouched |
+| `deploy.log` larger than 1 MiB | rotated under the lock to `deploy.log.1` .. `.3` before the run continues |
 | `docker build` fails | log, exit 1, running container untouched |
 | candidate not HTTP 200 within 15 s | candidate logs captured, removed, exit 1, running container untouched |
 | new container unhealthy after swap | automatic rollback to `:previous` |

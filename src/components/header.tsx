@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react"
 import { Link, useLocation } from "react-router"
 import { cn } from "@/lib/utils"
-import { Sun, Moon } from "lucide-react"
+import { Sun, Moon, Pause, Play } from "lucide-react"
 import { useTheme } from "@/components/theme-provider"
+import { useMotion } from "@/components/motion-provider"
 
 const navItems = [
   { label: "Home", href: "/" },
@@ -15,11 +16,23 @@ export function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const { pathname } = useLocation()
   const { theme, setTheme } = useTheme()
+  const { paused, togglePaused } = useMotion()
+  const themeLabel =
+    theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/"
     return pathname.startsWith(href)
   }
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return undefined
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMobileMenuOpen(false)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [isMobileMenuOpen])
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20)
@@ -37,10 +50,10 @@ export function Header() {
       )}
     >
       <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6">
-        <nav className="flex items-center justify-between">
+        <nav aria-label="Main" className="flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="group flex items-center gap-3">
-            <div className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-primary/50 bg-primary/10 font-mono text-sm text-primary transition-all duration-400 group-hover:scale-105 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground group-hover:shadow-lg group-hover:shadow-primary/25">
+          <Link to="/" aria-label="HUOC home" className="group flex items-center gap-3">
+            <div aria-hidden="true" className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-primary/50 bg-primary/10 font-mono text-sm text-primary transition-all duration-400 group-hover:scale-105 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground group-hover:shadow-lg group-hover:shadow-primary/25">
               <span className="glitch">{"⚡"}</span>
             </div>
             <span className="font-mono text-sm tracking-tight">
@@ -56,6 +69,7 @@ export function Header() {
               <Link
                 key={item.label}
                 to={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
                 className={cn(
                   "relative rounded-lg px-4 py-2.5 font-mono text-xs uppercase tracking-widest transition-all duration-300",
                   isActive(item.href)
@@ -69,6 +83,7 @@ export function Header() {
                 onMouseLeave={() => setHoveredIndex(null)}
               >
                 <span
+                  aria-hidden="true"
                   className={cn(
                     "absolute left-1.5 text-primary transition-all duration-200",
                     isActive(item.href)
@@ -90,6 +105,7 @@ export function Header() {
                   {item.label}
                 </span>
                 <span
+                  aria-hidden="true"
                   className={cn(
                     "absolute bottom-1 left-1/2 h-0.5 -translate-x-1/2 rounded-full bg-primary transition-all duration-300",
                     isActive(item.href)
@@ -102,36 +118,69 @@ export function Header() {
               </Link>
             ))}
             <button
-              onClick={() =>
-                setTheme(theme === "dark" ? "light" : "dark")
-              }
+              type="button"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className="ml-2 flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-all duration-300 hover:bg-primary/10 hover:text-primary"
-              aria-label="Toggle theme"
+              aria-label={themeLabel}
             >
               {theme === "dark" ? (
-                <Sun className="h-4 w-4" />
+                <Sun className="h-4 w-4" aria-hidden="true" />
               ) : (
-                <Moon className="h-4 w-4" />
+                <Moon className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={togglePaused}
+              aria-pressed={paused}
+              className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-all duration-300 hover:bg-primary/10 hover:text-primary"
+              aria-label="Pause animations"
+              title="Pause animations"
+            >
+              {paused ? (
+                <Play className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Pause className="h-4 w-4" aria-hidden="true" />
               )}
             </button>
           </div>
 
           {/* Status + mobile toggle */}
           <div className="flex items-center gap-4">
-            <div className="hidden items-center gap-2.5 rounded-full border border-border/50 bg-secondary/50 px-3 py-1.5 font-mono text-xs text-muted-foreground sm:flex">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
-              </span>
-              <span>status: operational</span>
-            </div>
-
             <button
+              type="button"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-card/50 text-foreground transition-colors hover:bg-secondary md:hidden"
+              aria-label={themeLabel}
+            >
+              {theme === "dark" ? (
+                <Sun className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Moon className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={togglePaused}
+              aria-pressed={paused}
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-card/50 text-foreground transition-colors hover:bg-secondary md:hidden"
+              aria-label="Pause animations"
+            >
+              {paused ? (
+                <Play className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Pause className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+            <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-card/50 transition-colors hover:bg-secondary md:hidden"
-              aria-label="Toggle menu"
+              aria-label="Menu"
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-menu"
             >
-              <div className="flex w-5 flex-col gap-1.5">
+              <div aria-hidden="true" className="flex w-5 flex-col gap-1.5">
                 <span
                   className={cn(
                     "h-0.5 origin-center bg-foreground transition-all duration-300",
@@ -161,6 +210,8 @@ export function Header() {
 
         {/* Mobile menu */}
         <div
+          id="mobile-menu"
+          inert={!isMobileMenuOpen}
           className={cn(
             "bg-background transition-all duration-400 md:hidden",
             isMobileMenuOpen
@@ -173,21 +224,17 @@ export function Header() {
               <Link
                 key={item.label}
                 to={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center gap-3 rounded-lg px-4 py-3.5 font-mono text-sm uppercase tracking-widest text-muted-foreground transition-all duration-200 hover:bg-secondary/50 hover:text-foreground active:bg-secondary"
                 style={{ animationDelay: `${index * 50}ms` }}
               >
-                <span className="text-primary">{">"}</span>
+                <span aria-hidden="true" className="text-primary">
+                  {">"}
+                </span>
                 {item.label}
               </Link>
             ))}
-            <div className="mx-4 mt-3 mb-2 flex items-center gap-2.5 rounded-lg bg-secondary/30 px-4 py-3 font-mono text-xs text-muted-foreground">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
-              </span>
-              <span>status: operational</span>
-            </div>
           </div>
         </div>
       </div>
