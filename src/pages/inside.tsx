@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site-config"
+import { usePageTitle } from "@/lib/use-page-title"
 import { Button } from "@/components/ui/button"
 import {
   Activity,
@@ -10,6 +11,7 @@ import {
 } from "lucide-react"
 
 export function InsidePage() {
+  usePageTitle("Inside HUOC — payments, subscriptions and documents")
   return (
     <>
       {/* Hero */}
@@ -29,11 +31,13 @@ export function InsidePage() {
         </p>
 
         {/* Section nav pills */}
-        <div className="animate-fade-in-up stagger-3 mt-10 flex justify-center gap-2">
+        <div className="animate-fade-in-up stagger-3 mt-10 flex flex-wrap justify-center gap-2">
           {[
             { label: "Who", href: "#who" },
             { label: "Docs", href: "#docs" },
             { label: "Payment", href: "#payment" },
+            { label: "Monthly", href: "#endpoint" },
+            { label: "Billing", href: "#billing" },
           ].map((item) => (
             <a
               key={item.href}
@@ -69,7 +73,7 @@ export function InsidePage() {
                 className="animate-fade-in-up glass hover-lift group relative overflow-hidden rounded-xl border border-border/60 bg-card/40 p-6 transition-all duration-400 hover:border-primary/40 hover:bg-card/70 sm:p-8"
                 style={{ animationDelay: `${index * 100 + 200}ms` }}
               >
-                <Users className="mb-4 h-6 w-6 text-primary/70 transition-all duration-300 group-hover:scale-110 group-hover:text-primary" />
+                <Users aria-hidden="true" className="mb-4 h-6 w-6 text-primary/70 transition-all duration-300 group-hover:scale-110 group-hover:text-primary" />
                 <h3 className="text-lg font-bold tracking-tight transition-all duration-300 group-hover:text-gradient sm:text-xl">
                   {service}
                 </h3>
@@ -99,7 +103,7 @@ export function InsidePage() {
             className="animate-fade-in-up stagger-2 glass hover-lift group flex items-center justify-between gap-4 rounded-xl border border-border/60 bg-card/40 p-6 transition-all duration-400 hover:border-primary/40 hover:bg-card/70 sm:p-7"
           >
             <div className="flex items-center gap-4">
-              <FileText className="h-6 w-6 text-primary/70 transition-all duration-300 group-hover:scale-110 group-hover:text-primary" />
+              <FileText aria-hidden="true" className="h-6 w-6 text-primary/70 transition-all duration-300 group-hover:scale-110 group-hover:text-primary" />
               <div>
                 <h3 className="font-bold tracking-tight transition-all duration-300 group-hover:text-gradient">
                   NextCloud Doc Share
@@ -113,7 +117,11 @@ export function InsidePage() {
               <span className="underline-animate hidden sm:inline">
                 open
               </span>
-              <ExternalLink className="h-4 w-4 transition-transform group-hover:rotate-12 group-hover:scale-110" />
+              <ExternalLink
+                aria-hidden="true"
+                className="h-4 w-4 transition-transform group-hover:rotate-12 group-hover:scale-110"
+              />
+              <span className="sr-only"> (opens in a new tab)</span>
             </div>
           </a>
         </div>
@@ -132,24 +140,31 @@ export function InsidePage() {
           </div>
 
           <div className="animate-scale-in stagger-2 glass mx-auto max-w-lg rounded-xl border border-border/60 bg-card/40 p-8 text-center transition-all duration-400 hover:border-primary/40 hover:shadow-[0_0_40px_-8px_var(--glow-color-strong)] sm:p-10">
-            <CreditCard className="mx-auto mb-5 h-10 w-10 text-primary/70" />
+            <CreditCard
+              aria-hidden="true"
+              className="mx-auto mb-5 h-10 w-10 text-primary/70"
+            />
             <h3 className="text-xl font-bold tracking-tight sm:text-2xl">
               Secure Payment
             </h3>
             <p className="mt-3 text-muted-foreground">
-              Pay HUOC through our payment portal.
+              Pay for hourly work, a training session or a 3-hour block of time.
+              You see the prices before you enter any details.
             </p>
             <Button
+              asChild
               size="lg"
               className="group mt-8 gap-2 font-mono text-sm"
-              onClick={() => {
-                window.location.href = siteConfig.links.stripePayment
-              }}
             >
-              Payment Portal
-              <span className="transition-transform duration-300 group-hover:translate-x-1">
-                →
-              </span>
+              <a href={siteConfig.links.stripePayment}>
+                Payment Portal
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                >
+                  →
+                </span>
+              </a>
             </Button>
           </div>
         </div>
@@ -168,7 +183,10 @@ export function InsidePage() {
 
           <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
             <div className="animate-scale-in stagger-2 glass flex flex-col rounded-xl border border-border/60 bg-card/40 p-8 text-center transition-all duration-400 hover:border-primary/40 hover:shadow-[0_0_40px_-8px_var(--glow-color-strong)] sm:p-10">
-              <Activity className="mx-auto mb-5 h-10 w-10 text-primary/70" />
+              <Activity
+                aria-hidden="true"
+                className="mx-auto mb-5 h-10 w-10 text-primary/70"
+              />
               <h3 className="text-xl font-bold tracking-tight sm:text-2xl">
                 Managed Endpoint Monitoring
               </h3>
@@ -181,21 +199,27 @@ export function InsidePage() {
                 Troubleshooting and repair are billed separately.
               </p>
               <Button
+                asChild
                 size="lg"
                 className="group mt-auto gap-2 pt-0 font-mono text-sm"
-                onClick={() => {
-                  window.location.href = siteConfig.links.stripeMonitoring
-                }}
               >
-                Managed Endpoint Monitoring
-                <span className="transition-transform duration-300 group-hover:translate-x-1">
-                  →
-                </span>
+                <a href={siteConfig.links.stripeMonitoring}>
+                  Managed Endpoint Monitoring
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </a>
               </Button>
             </div>
 
             <div className="animate-scale-in stagger-3 glass flex flex-col rounded-xl border border-border/60 bg-card/40 p-8 text-center transition-all duration-400 hover:border-primary/40 hover:shadow-[0_0_40px_-8px_var(--glow-color-strong)] sm:p-10">
-              <MonitorSmartphone className="mx-auto mb-5 h-10 w-10 text-primary/70" />
+              <MonitorSmartphone
+                aria-hidden="true"
+                className="mx-auto mb-5 h-10 w-10 text-primary/70"
+              />
               <h3 className="text-xl font-bold tracking-tight sm:text-2xl">
                 Endpoint Monitoring &amp; Remote Access
               </h3>
@@ -207,16 +231,19 @@ export function InsidePage() {
                 labor is billed separately; this is not unlimited IT support.
               </p>
               <Button
+                asChild
                 size="lg"
                 className="group mt-auto gap-2 pt-0 font-mono text-sm"
-                onClick={() => {
-                  window.location.href = siteConfig.links.stripeRemoteAccess
-                }}
               >
-                Endpoint Monitoring &amp; Remote Access
-                <span className="transition-transform duration-300 group-hover:translate-x-1">
-                  →
-                </span>
+                <a href={siteConfig.links.stripeRemoteAccess}>
+                  Endpoint Monitoring &amp; Remote Access
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </a>
               </Button>
             </div>
           </div>
@@ -236,16 +263,21 @@ export function InsidePage() {
           </div>
 
           <div className="animate-scale-in stagger-2 glass mx-auto max-w-lg rounded-xl border border-border/60 bg-card/40 p-8 text-center transition-all duration-400 hover:border-primary/40 hover:shadow-[0_0_40px_-8px_var(--glow-color-strong)] sm:p-10">
-            <CreditCard className="mx-auto mb-5 h-10 w-10 text-primary/70" />
+            <CreditCard
+              aria-hidden="true"
+              className="mx-auto mb-5 h-10 w-10 text-primary/70"
+            />
+            <p className="mb-6 text-muted-foreground">
+              Update your card, see your invoices or cancel a monthly service.
+              A cancellation takes effect at the end of the billing period.
+            </p>
             <Button
+              asChild
               size="lg"
               variant="outline"
               className="font-mono text-sm"
-              onClick={() => {
-                window.location.href = siteConfig.links.stripeBilling
-              }}
             >
-              Manage Billing
+              <a href={siteConfig.links.stripeBilling}>Manage Billing</a>
             </Button>
           </div>
         </div>

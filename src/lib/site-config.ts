@@ -3,8 +3,15 @@ export const siteConfig = {
   subtitle: "Welcome to homeguardofbill-huoc",
   tagline: "Your gateway to everything HomeGuard of Bill",
   description:
-    "At HUOC, we are — people like you, but better. We specialize in what you do not. From Microsoft Office environments and electronic systems to server maintenance, server management, If HUOC can't do it.. (˵ ͡° ͜ʖ ͡°˵).",
+    "At HUOC, we are people like you, but better. We specialise in what you would rather not do: from Microsoft Office environments and electronic systems to server maintenance and management.",
   services: ["IT Consultation", "Focused", "About that Tech Life"],
+  contactEmail: "helpdesk@homeguardofbill-huoc.com",
+  chat: {
+    provider: "Chatwoot",
+    baseUrl: "https://app.chatwoot.com",
+    // Public widget identifier (it is visible to every visitor of any Chatwoot site; not a secret).
+    websiteToken: "tuZMd1tkMWCkm2edE8Vod2Di",
+  },
   links: {
     takeControl: "https://startcontrol.com/alex",
     downloadRemote: "https://startcontrol.com/alex/start",
