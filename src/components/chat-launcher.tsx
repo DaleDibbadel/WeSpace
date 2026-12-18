@@ -29,6 +29,10 @@ export function ChatLauncher() {
     if (status !== "loading") return undefined
     const onReady = () => {
       window.$chatwoot?.toggle("open")
+      // The vendor's frame has no title; name it for screen readers.
+      document
+        .querySelectorAll<HTMLIFrameElement>(".woot-widget-holder iframe")
+        .forEach((frame) => frame.setAttribute("title", "HUOC chat window"))
       setStatus("ready")
     }
     window.addEventListener("chatwoot:ready", onReady, { once: true })

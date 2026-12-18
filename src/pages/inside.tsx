@@ -201,7 +201,7 @@ export function InsidePage() {
               <Button
                 asChild
                 size="lg"
-                className="group mt-auto gap-2 pt-0 font-mono text-sm"
+                className="group mt-auto h-auto gap-2 py-3 font-mono text-sm whitespace-normal"
               >
                 <a href={siteConfig.links.stripeMonitoring}>
                   Managed Endpoint Monitoring
@@ -233,7 +233,7 @@ export function InsidePage() {
               <Button
                 asChild
                 size="lg"
-                className="group mt-auto gap-2 pt-0 font-mono text-sm"
+                className="group mt-auto h-auto gap-2 py-3 font-mono text-sm whitespace-normal"
               >
                 <a href={siteConfig.links.stripeRemoteAccess}>
                   Endpoint Monitoring &amp; Remote Access

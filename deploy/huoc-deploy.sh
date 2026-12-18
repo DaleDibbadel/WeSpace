@@ -31,6 +31,14 @@ log(){ printf '%s [%s] %s\n' "$(date -Is)" "$NAME" "$*" | tee -a "$LOG" >&2; }
 exec 9>"$LOCK"
 if ! flock -n 9; then log "another deploy is running; exit"; exit 0; fi
 
+# Keep deploy.log small: past 1 MiB, rotate to deploy.log.1 .. .3 (oldest dropped). Done under the lock.
+if [ -f "$LOG" ] && [ "$(stat -c %s "$LOG")" -gt 1048576 ]; then
+  rm -f "$LOG.3"
+  for i in 2 1; do if [ -f "$LOG.$i" ]; then mv -f "$LOG.$i" "$LOG.$((i + 1))"; fi; done
+  mv -f "$LOG" "$LOG.1"
+  log "deploy.log rotated (kept up to 3 older copies)"
+fi
+
 TARGET_SHA="$(git ls-remote --exit-code "$REPO_URL" "refs/heads/$BRANCH" | cut -f1)" || { log "cannot resolve $BRANCH on $REPO_URL"; exit 1; }
 DEPLOYED_SHA="$(cat "$DEPLOYED_FILE" 2>/dev/null || true)"
 
