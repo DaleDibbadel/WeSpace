@@ -1,0 +1,37 @@
+
+.status-line{font-family:var(--font-mono);font-size:.78rem;color:var(--muted)}
+blockquote{margin:0 0 1rem;padding:.6rem 1rem;border-left:4px solid var(--primary);background:var(--card);border-radius:0 8px 8px 0}
+code{font-family:var(--font-mono);font-size:.9em}
+.sig-line{border-bottom:1px solid var(--fg);display:inline-block;min-width:18rem;height:1.6rem}
+.licence-entry{margin:0 0 1.5rem}
+.licence-entry h3{margin-top:1.75rem}
+.licence-entry .applies{margin:0 0 .3rem;color:var(--muted);font-size:.9rem}
+.package-list{margin:0 0 .75rem;font-family:var(--font-mono);font-size:.78rem;line-height:1.5;overflow-wrap:anywhere}
+.licence-text{margin:0;padding:1rem 1.1rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);font-family:var(--font-mono);font-size:.78rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto}
+@media print{
+  .site-header,.site-footer .wrap ul{display:none}
+  body{font-size:10.5pt;line-height:1.5}
+  h2{break-after:avoid}
+  .table-scroll{overflow:visible;border:1px solid #bbb}
+  table{font-size:9pt}
+  tr,td,th{break-inside:avoid}
+  thead{display:table-header-group}
+  .table-scroll{break-inside:auto;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  h2,h3{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  p:has(+ .table-scroll){break-after:avoid}
+  .site-footer{margin:0 !important;padding:0 !important;border:0 !important;break-inside:avoid;font-size:8pt}
+  .site-footer .wrap{padding:.2rem 0 0 !important;margin:0 !important}
+  main,.wrap{padding-bottom:0 !important;margin-bottom:0 !important}
+  a{color:#000;text-decoration:underline}
+  section:last-of-type h2{break-before:avoid}
+  a[href^="mailto:"]{white-space:nowrap}
+  .licence-text{font-size:7.5pt;line-height:1.4;border:1px solid #bbb;padding:.5rem .6rem}
+  .package-list{font-size:7.5pt}
+  .licence-entry{break-inside:auto}
+  .licence-entry h3,.licence-entry .applies{break-after:avoid}
+  .pdf-link{display:none}
+}
+@media screen and (prefers-color-scheme: light){
+  .eyebrow,main a,.site-nav a[aria-current="page"],.site-footer a:hover{color:oklch(0.42 0.14 153)}
+}
